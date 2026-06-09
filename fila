@@ -1,0 +1,50 @@
+
+#include <stdio.h>
+#define MAX 10
+
+typedef struct {
+    int dados[MAX];
+    int inicio;
+    int fim;
+    int tamanho;
+} Fila;
+
+void inicializar(Fila * f){
+    f->inicio = f->fim = f->tamanho = 0;
+}
+int estavazia(Fila *f){
+    return f -> tamanho == 0;
+}
+int estacheia(Fila *f){
+    return f ->tamanho == MAX;
+}
+void enqueue(Fila *f, int valor) {
+    if(estacheia(f))return;
+    f-> dados[f -> fim] = valor;
+    f ->fim =(f-> fim +1) %MAX;
+    f-> tamanho ++;
+    
+}
+int dequeue (Fila *f){
+    if(estavazia(f))return -1;
+    int v = f-> dados[f->inicio];
+    f->inicio = (f->inicio +1) % MAX;
+    f->tamanho--;
+    return v;
+}
+/* uso: */
+int main(){
+    Fila f; inicializar(&f);
+    enqueue(&f, 101); 
+    enqueue(&f, 102);
+    enqueue(&f, 103);
+    enqueue(&f, 104);
+    printf("atendendo %d\n", dequeue(&f));/* 10*/
+    printf("atendendo %d\n", dequeue(&f));/* 10*/
+    enqueue(&f, 105);
+    enqueue(&f, 106);
+    while(!estavazia(&f)){
+       
+       printf("ATENDIMENTO RESTANTE: %d\n", dequeue (&f));
+    }
+}
